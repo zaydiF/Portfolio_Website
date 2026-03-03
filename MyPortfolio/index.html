@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Портфолио | Графический дизайнер</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --yellow-main: #FFD700; 
+            --yellow-glow: rgba(255, 215, 0, 0.4);
+            --text-light: #f5f5f5;
+            --text-muted: #888888;
+            --font-head: 'Syncopate', sans-serif;
+            --font-text: 'Manrope', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-text);
+            line-height: 1.4;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+            border-bottom: 1px solid #222;
+            margin-bottom: 50px;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 800;
+            font-family: var(--font-head);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--yellow-main);
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: none;
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .big-header {
+            text-align: left;
+            margin-bottom: 80px;
+            border-bottom: 2px solid var(--yellow-main);
+            padding-bottom: 20px;
+        }
+
+        .title-image {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            display: block;
+        }
+
+        .big-header .sub-text {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .photo-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: var(--yellow-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            animation: rotatePhoto 20s linear infinite;
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            color: var(--bg-dark);
+            font-family: var(--font-head);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        @keyframes rotatePhoto {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .info-block h3 {
+            font-family: var(--font-head);
+            color: var(--yellow-main);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .info-block p, .info-block a {
+            display: block;
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .info-block a:hover { color: var(--yellow-main); }
+
+        .tools-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tool-item {
+            background: #222;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .tool-item:hover {
+            background: var(--yellow-main);
+            color: var(--bg-dark);
+            border-color: var(--yellow-main);
+        }
+
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .text-section h2 {
+            font-family: var(--font-head);
+            color: var(--yellow-main);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .text-section p {
+            font-size: 1.1rem;
+            color: #ddd;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        .timeline-item:last-child { border-bottom: none; }
+        .time-date { font-weight: 800; color: var(--text-muted); }
+        
+        .time-desc strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .btn-round {
+            font-family: var(--font-head);
+            padding: 18px 45px;
+            background: #111;
+            color: var(--text-light);
+            border: 1px solid #333;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-round:hover {
+            background: var(--yellow-main);
+            color: var(--bg-dark);
+            border-color: var(--yellow-main);
+            box-shadow: 0 0 25px var(--yellow-glow);
+            transform: scale(1.08);
+        }
+
+        .page-title {
+            font-family: var(--font-head);
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+        
+        .page-title span { color: var(--yellow-main); }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            width: 100%;
+        }
+
+        .portfolio-item {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid #222;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            border-color: var(--yellow-main);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #1a1a1a;
+            display: block;
+        }
+
+        /* --- СТИЛИ ДЛЯ ОТКРЫТИЯ КАРТИНОК НА ВЕСЬ ЭКРАН (МОДАЛЬНОЕ ОКНО) --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            animation: fadeInModal 0.3s forwards;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+            object-fit: contain;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: var(--yellow-main);
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+            transform: scale(1.2);
+        }
+
+        .services-list {
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .service-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 10px;
+        }
+
+        .service-name {
+            font-family: var(--font-head);
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-price {
+            font-family: var(--font-text);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--yellow-main);
+            white-space: nowrap;
+            margin-left: 20px;
+        }
+
+        .services-note {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout { grid-template-columns: 1fr; }
+            .timeline-item { grid-template-columns: 1fr; gap: 5px; }
+            .photo-container { max-width: 300px; margin: 0 auto; }
+            nav { justify-content: center; }
+            .page-title { font-size: 2.5rem; }
+            .service-row { flex-direction: column; border-bottom: none; gap: 5px; margin-bottom: 20px; }
+            .service-price { margin-left: 0; }
+            .close-btn { top: 15px; right: 20px; font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a onclick="switchPage('home')" id="link-home" class="active">Обо мне</a>
+        <a onclick="switchPage('portfolio')" id="link-portfolio">Проекты</a>
+        <a onclick="switchPage('services')" id="link-services">Услуги</a>
+        <a onclick="switchPage('contacts')" id="link-contacts">Связь</a>
+    </nav>
+
+    <main id="page-home" class="page active">
+        <header class="big-header">
+            <img src="ВВВВ.png" alt="ПОРТФОЛИО" class="title-image">
+            <div class="sub-text">Графический дизайнер • 2026</div>
+        </header>
+
+        <div class="grid-layout">
+            <div class="left-col">
+                <div class="photo-container">
+                    <img src="diana.jpg" alt="Диана" style="display:none;" id="diana-img" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="photo-placeholder">ФОТО</div>
+                </div>
+
+                <div class="info-block">
+                    <h3>Контакты</h3>
+                    <a href="https://t.me/DIVV111" target="_blank">tg: @DIVV111</a>
+                    <a href="https://vk.com/divv111" target="_blank">vk: @divv111</a>
+                </div>
+
+                <div class="info-block">
+                    <h3>Инструменты</h3>
+                    <div class="tools-list">
+                        <span class="tool-item">Ai</span>
+                        <span class="tool-item">Ps</span>
+                        <span class="tool-item">Id</span>
+                        <span class="tool-item">Fg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="text-section">
+                    <h2>Обо мне</h2>
+                    <p>Меня зовут Диана. Я студентка третьего курса графического дизайна. Работаю с реальными проектами, создаю логотипы, визитки, афиши, плакаты и рекламные листовки.</p>
+                    <p>Стремлюсь не просто "сделать красивенько", а создавать уникальный продукт, который поможет вашему проекту выделяться и достигать поставленных целей. Постоянно учусь и открыта для новых задач.</p>
+                </div>
+
+                <div class="text-section">
+                    <h2>Образование</h2>
+                    <div class="timeline-item">
+                        <div class="time-date">3 курс</div>
+                        <div class="time-desc">
+                            <strong style="line-height: 1.3; margin-bottom: 10px;">Пензенский колледж архитектуры и строительства</strong>
+                            Графический дизайн
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h2>Опыт работы</h2>
+                    <div class="timeline-item">
+                        <div class="time-date">Наст. время</div>
+                        <div class="time-desc">
+                            <strong>Графический дизайнер</strong>
+                            Работа на фрилансе (довольные клиенты, логотипы, полиграфия)
+                        </div>
+                    </div>
+                    
+                    <a onclick="switchPage('portfolio')" class="btn-round" style="width: auto; padding: 18px 45px;">Смотреть работы</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="page-portfolio" class="page">
+        <h1 class="page-title">Мои <span>работы</span></h1>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item" onclick="openModal('blackwhite.jpg')">
+                <img src="blackwhite.jpg" alt="BLACK&WHITE" class="project-img">
+                <h3 style="font-family: var(--font-head); color: #fff;">BLACK&WHITE</h3>
+                <p style="color: var(--yellow-main); font-size: 0.9rem; text-transform: uppercase;">ФИРМЕННЫЙ СТИЛЬ</p>
+            </div>
+            
+            <div class="portfolio-item" onclick="openModal('sunduk.jpg')">
+                <img src="sunduk.jpg" alt="ВОЛШЕБНЫЙ СУНДУК" class="project-img">
+                <h3 style="font-family: var(--font-head); color: #fff;">ВОЛШЕБНЫЙ СУНДУК</h3>
+                <p style="color: var(--yellow-main); font-size: 0.9rem; text-transform: uppercase;">ПРЕЗЕНТАЦИЯ</p>
+            </div>
+            
+            <div class="portfolio-item" onclick="openModal('lrc.jpg')">
+                <img src="lrc.jpg" alt="LRC" class="project-img">
+                <h3 style="font-family: var(--font-head); color: #fff;">LRC</h3>
+                <p style="color: var(--yellow-main); font-size: 0.9rem; text-transform: uppercase;">ФИРМЕННЫЙ СТИЛЬ</p>
+            </div>
+            
+            <div class="portfolio-item" onclick="openModal('youtube.jpg')">
+                <img src="youtube.jpg" alt="ПСИХОЛОГИЯ" class="project-img">
+                <h3 style="font-family: var(--font-head); color: #fff;">ПСИХОЛОГИЯ</h3>
+                <p style="color: var(--yellow-main); font-size: 0.9rem; text-transform: uppercase;">ОБЛОЖКА YOUTUBE</p>
+            </div>
+        </div>
+    </main>
+
+    <main id="page-services" class="page">
+        <h1 class="page-title">Услуги и <span>Цены</span></h1>
+        
+        <div class="services-list">
+            <div class="service-row">
+                <span class="service-name">Полиграфия</span>
+                <span class="service-price">от 1500 ₽</span>
+            </div>
+            <div class="service-row">
+                <span class="service-name">Логотип</span>
+                <span class="service-price">от 3000 ₽</span>
+            </div>
+            <div class="service-row">
+                <span class="service-name">Презентация</span>
+                <span class="service-price">от 350 ₽ / слайд</span>
+            </div>
+            <div class="service-row">
+                <span class="service-name">Упаковка</span>
+                <span class="service-price">от 3000 ₽</span>
+            </div>
+            <div class="service-row">
+                <span class="service-name">Мерч</span>
+                <span class="service-price">от 4000 ₽</span>
+            </div>
+            <div class="service-row">
+                <span class="service-name">Разработка фирменного стиля</span>
+                <span class="service-price">от 7000 ₽</span>
+            </div>
+            <div class="service-row">
+                <span class="service-name">Обложка YouTube</span>
+                <span class="service-price">от 700 ₽</span>
+            </div>
+        </div>
+        
+        <p class="services-note">* 3 правки бесплатно - далее 200р / правка</p>
+    </main>
+
+    <main id="page-contacts" class="page">
+        <h1 class="page-title">На <span>связи</span></h1>
+        <p style="color: var(--text-muted); margin-bottom: 40px; font-size: 1.2rem;">
+            Готовы начать работу над проектом? Выберите удобный способ связи:
+        </p>
+        
+        <div class="contact-wrapper">
+            <a href="https://t.me/DIVV111" target="_blank" class="btn-round" style="width: 100%;">
+                Написать в Telegram (@DIVV111)
+            </a>
+            
+            <a href="https://vk.com/divv111" target="_blank" class="btn-round" style="width: 100%;">
+                Написать во ВКонтакте (@divv111)
+            </a>
+        </div>
+    </main>
+
+    <!-- Скрытое модальное окно для полноэкранных картинок -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <script>
+        function switchPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const links = document.querySelectorAll('nav a');
+            links.forEach(link => link.classList.remove('active'));
+
+            document.getElementById('page-' + pageName).classList.add('active');
+            document.getElementById('link-' + pageName).classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        /* Функции для открытия и закрытия картинок на весь экран */
+        function openModal(imageSrc) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("fullImage");
+            modal.style.display = "flex";
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>
